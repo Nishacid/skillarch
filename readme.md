@@ -1,5 +1,7 @@
 # SkillArch - [![Security Checks & Docker Builds](https://github.com/laluka/skillarch/actions/workflows/cicd.yml/badge.svg)](https://github.com/laluka/skillarch/actions/workflows/cicd.yml)
 
+> 🍴 Fork personnel : voir [FORK.md](FORK.md) pour les différences avec l'upstream et la procédure de mise à jour.
+
 <img src='assets/logo-round-cold.png' width='250'><img src='assets/logo-round-hot.png' width='250'>
 
 > The lite/full install takes 10/15 minutes 🕑️\
