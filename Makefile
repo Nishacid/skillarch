@@ -265,18 +265,18 @@ install-gui: sanity-check ## Install i3 and KDE Plasma
 	sudo ln -sf /opt/skillarch/config/xorg.conf.d/30-touchpad.conf /etc/X11/xorg.conf.d/30-touchpad.conf
 	$(call DONE,GUI & window manager installed!)
 
-install-gui-tools: sanity-check ## Install GUI apps (Chrome, VSCode, Ghidra, etc.)
+install-gui-tools: sanity-check ## Install GUI apps (Chrome, VSCodium, Ghidra, etc.)
 	$(call INFO,Installing GUI applications...)
 	# Pre-create flatpak repo dir so post-install hooks don't fail in Docker (flatpak may be pulled as a dependency)
 	[[ -f /.dockerenv ]] && sudo mkdir -p /var/lib/flatpak/repo || true
 	# Force refresh DBs - chaotic-aur rolls fast; stale local DB → 404 on package files (e.g. visual-studio-code-bin)
 	sudo pacman --noconfirm -Syy || true
-	$(PACMAN_INSTALL) vlc vlc-plugin-ffmpeg arandr blueman visual-studio-code-bin discord dunst filezilla flameshot ghex google-chrome gparted kdenlive kompare libreoffice-fresh meld okular qbittorrent torbrowser-launcher wireshark-qt ghidra signal-desktop dragon-drop-git emote guvcview audacity polkit-kde-agent kamoso thunar thunar-archive-plugin thunar-volman tumbler ffmpegthumbnailer gvfs gvfs-mtp file-roller
+	$(PACMAN_INSTALL) vlc vlc-plugin-ffmpeg arandr blueman vscodium discord dunst filezilla flameshot ghex google-chrome gparted kdenlive kompare libreoffice-fresh meld okular qbittorrent torbrowser-launcher wireshark-qt ghidra signal-desktop dragon-drop-git emote guvcview audacity polkit-kde-agent kamoso thunar thunar-archive-plugin thunar-volman tumbler ffmpegthumbnailer gvfs gvfs-mtp file-roller
 	bash config/quiet-welcome
 	[[ ! -f /.dockerenv ]] && $(PACMAN_INSTALL) flatpak && flatpak install -y flathub com.obsproject.Studio || true
 	# Do not start services in docker
 
-	xargs -I{} code --install-extension {} --force < config/extensions.txt
+	xargs -I{} codium --install-extension {} --force < config/extensions.txt
 	for pkg in fswebcam; do yay --noconfirm --needed -S "$$pkg" || $(call WARN,Failed to install $$pkg$(comma) continuing...); done
 	sudo ln -sf /usr/bin/google-chrome-stable /usr/local/bin/gog
 	# Flameshot 14 dropped native X11 capture in favor of xdg-desktop-portal,
@@ -666,7 +666,7 @@ test-full: test ## Validate full Docker image install (runs test + extras)
 		fi || true
 	}
 	$(call BOLD,\n--- GUI Binaries ---)
-	for bin in i3 kitty polybar rofi picom code startplasma-wayland krdpserver pipewire wireplumber; do
+	for bin in i3 kitty polybar rofi picom codium startplasma-wayland krdpserver pipewire wireplumber; do
 		ska_check "$$bin" "which $$bin"
 	done
 	ska_check "remote desktop launcher" "bash -n /opt/skillarch/config/remote-desktop"

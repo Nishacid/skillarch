@@ -187,7 +187,7 @@ bindsym $mod+b exec blueman-manager
 bindsym $mod+w exec systemsettings kcm_networkmanagement
 bindsym $mod+n exec thunar
 bindsym $mod+v exec vlc
-bindsym $mod+c exec code
+bindsym $mod+c exec codium
 bindsym $mod+BackSpace split toggle
 bindsym $mod+m exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
 

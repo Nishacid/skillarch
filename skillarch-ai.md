@@ -9,7 +9,7 @@
 - **OS**: CachyOS (Arch Linux, performance-tuned)
 - **Shell**: Zsh + Oh-My-Zsh + Powerlevel10k (`af-magic` theme)
 - **WM/DE**: i3-gaps (local X11) + KDE Plasma (Wayland, local or browser remote desktop)
-- **Editors**: Neovim (LazyVim), VS Code (`code`)
+- **Editors**: Neovim (LazyVim), VSCodium (`codium`)
 - **Install root**: `/opt/skillarch/` — all dotfiles symlinked from here
 - **Data root**: `/DATA/` — long-lived user data
 - **Wordlists**: `/opt/lists/`
@@ -27,7 +27,7 @@ make install-shell      # Zsh, oh-my-zsh, fzf, tmux, vim, dotfile symlinks
 make install-docker     # Docker + Docker Compose, user added to docker group
 make install-gui        # i3, KDE Plasma, and GUI/touchpad config
 make install-remote-desktop # KRDP, PipeWire, and WirePlumber for the full Docker image
-make install-gui-tools  # Chrome, VSCode, Ghidra, Discord, VLC, Wireshark
+make install-gui-tools  # Chrome, VSCodium, Ghidra, Discord, VLC, Wireshark
 make install-offensive  # Metasploit, ffuf, pdtm tools, go binaries, GitHub releases, cloned tools
 make install-wordlists  # All wordlists to /opt/lists/
 make install-hardening  # opensnitch (installed, opt-in)
@@ -74,8 +74,8 @@ The qcow2 build installs the committed checkout. Local image login is `hacker` /
 | Alias | Action |
 |---|---|
 | `v` | `nvim` |
-| `c` | `code` |
-| `C` | `code .` |
+| `c` | `codium` |
+| `C` | `codium .` |
 | `p` | `python` |
 | `b` | `bat` |
 | `batall` | `find . -type f \| xargs bat` |
@@ -268,7 +268,7 @@ The qcow2 build installs the committed checkout. Local image login is `hacker` /
 ### Apps
 | Binding | Action |
 |---|---|
-| `$mod+c` | VS Code |
+| `$mod+c` | VSCodium |
 | `$mod+v` | VLC |
 | `$mod+p` | Flameshot GUI (screenshot) |
 | `$mod+Shift+p` | Flameshot full → ~/Pictures/ |

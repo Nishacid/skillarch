@@ -98,7 +98,7 @@ make help
 #   install-docker      Install Docker & Docker Compose
 #   install-gui         Install i3 and KDE Plasma
 #   install-remote-desktop  Install Plasma's RDP server and capture dependencies
-#   install-gui-tools   Install GUI apps (Chrome, VSCode, Ghidra, etc.)
+#   install-gui-tools   Install GUI apps (Chrome, VSCodium, Ghidra, etc.)
 #   install-offensive   Install offensive & security tools
 #   install-wordlists   Install wordlists (SecLists, rockyou, etc.)
 #   install-hardening   Install hardening tools (opensnitch)
@@ -339,7 +339,7 @@ bindsym $mod+b exec blueman-manager
 bindsym $mod+w exec systemsettings kcm_networkmanagement
 bindsym $mod+n exec thunar
 bindsym $mod+v exec vlc
-bindsym $mod+c exec code
+bindsym $mod+c exec codium
 ```
 
 ### Installed Packages, Plugins, Tools
@@ -348,7 +348,7 @@ bindsym $mod+c exec code
 
 ```bash
 # Pacman Packages
-arandr asciinema base-devel bat bettercap bison blueman bore bottom brightnessctl bzip2 ca-certificates cachyos-kde-settings cloc cmake visual-studio-code-bin curl discord dmenu docker docker-compose dos2unix dragon-drop-git dunst emote eza expect fastfetch feh ffmpeg filezilla flameshot foremost fq fx gdb ghex ghidra git git-delta glow gnupg google-chrome gparted gron guvcview hashcat htmlq htop hwinfo xorg-server i3-gaps i3blocks i3lock i3lock-fancy-git i3status icu inotify-tools iproute2 jless jq kdenlive kitty kompare lazygit libedit libffi libjpeg-turbo libpcap libpng libreoffice-fresh libxml2 libzip llvm lsof ltrace make meld metasploit mise mlocate mplayer ncurses neovim net-tools ngrep nm-connection-editor nmap okular opencode opensnitch openssh openssl parallel perl-image-exiftool php-gd picom pkgconf plasma-meta polybar postgresql-libs python-virtualenv qbittorrent re2c readline ripgrep rlwrap rofi signal-desktop socat sqlite sshpass superfile sysstat tmate tmux tor torbrowser-launcher traceroute trash-cli tree unzip vbindiff veracrypt vim viu vlc vlc-plugin-ffmpeg flatpak websocat wget wireshark-qt xclip qsv krdp pipewire wireplumber xorg-xwayland mesa xz yay zip zsh zsh-autosuggestions zsh-completions zsh-history-substring-search zsh-syntax-highlighting zsh-theme-powerlevel10k cronie tree-sitter audacity xorg-xhost archlinux-keyring jdk21-openjdk polkit-kde-agent kamoso plasma-desktop konsole alacritty thunar thunar-archive-plugin thunar-volman tumbler ffmpegthumbnailer gvfs gvfs-mtp file-roller
+arandr asciinema base-devel bat bettercap bison blueman bore bottom brightnessctl bzip2 ca-certificates cachyos-kde-settings cloc cmake vscodium curl discord dmenu docker docker-compose dos2unix dragon-drop-git dunst emote eza expect fastfetch feh ffmpeg filezilla flameshot foremost fq fx gdb ghex ghidra git git-delta glow gnupg google-chrome gparted gron guvcview hashcat htmlq htop hwinfo xorg-server i3-gaps i3blocks i3lock i3lock-fancy-git i3status icu inotify-tools iproute2 jless jq kdenlive kitty kompare lazygit libedit libffi libjpeg-turbo libpcap libpng libreoffice-fresh libxml2 libzip llvm lsof ltrace make meld metasploit mise mlocate mplayer ncurses neovim net-tools ngrep nm-connection-editor nmap okular opencode opensnitch openssh openssl parallel perl-image-exiftool php-gd picom pkgconf plasma-meta polybar postgresql-libs python-virtualenv qbittorrent re2c readline ripgrep rlwrap rofi signal-desktop socat sqlite sshpass superfile sysstat tmate tmux tor torbrowser-launcher traceroute trash-cli tree unzip vbindiff veracrypt vim viu vlc vlc-plugin-ffmpeg flatpak websocat wget wireshark-qt xclip qsv krdp pipewire wireplumber xorg-xwayland mesa xz yay zip zsh zsh-autosuggestions zsh-completions zsh-history-substring-search zsh-syntax-highlighting zsh-theme-powerlevel10k cronie tree-sitter audacity xorg-xhost archlinux-keyring jdk21-openjdk polkit-kde-agent kamoso plasma-desktop konsole alacritty thunar thunar-archive-plugin thunar-volman tumbler ffmpegthumbnailer gvfs gvfs-mtp file-roller
 
 # Yay packages
 ffuf gau waybackurls fswebcam caido-desktop caido-cli i3-battery-popup-git rofi-power-menu fabric-ai-bin
@@ -377,20 +377,14 @@ argcomplete bypass-url-parser exegol pre-commit sqlmap wafw00f yt-dlp defaultcre
 # OMZ plugins
 colored-man-pages docker extract fzf mise npm terraform tmux zsh-autosuggestions zsh-completions zsh-syntax-highlighting ssh-agent z
 
-# VsCode Extensions
-bibhasdn.unique-lines
-eriklynd.json-tools
+# VSCodium Extensions (Open VSX)
+detachhead.basedpyright
+jeanp413.open-remote-ssh
 mechatroner.rainbow-csv
 mitchdenny.ecdc
 ms-azuretools.vscode-docker
 ms-python.debugpy
 ms-python.python
-ms-python.vscode-pylance
-ms-vscode-remote.remote-containers
-ms-vscode-remote.remote-ssh
-ms-vscode-remote.remote-ssh-edit
-ms-vscode.remote-explorer
-ms-vsliveshare.vsliveshare
 pomdtr.excalidraw-editor
 trailofbits.weaudit
 yzane.markdown-pdf
