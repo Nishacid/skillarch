@@ -254,7 +254,7 @@ The qcow2 build installs the committed checkout. Local image login is `hacker` /
 | Binding | Action |
 |---|---|
 | `$mod+Return` | Open Kitty terminal |
-| `$mod+Shift+Return` | Open Google Chrome |
+| `$mod+Shift+Return` | Open Firefox |
 | `$mod+space` | Rofi app launcher (drun) |
 | `$mod+Shift+space` | Rofi run launcher |
 | `$mod+Control+space` | Rofi window switcher |

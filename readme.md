@@ -264,7 +264,7 @@ bindsym $mod+m exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
 
 # Term & Apps
 bindsym $mod+Return exec /usr/bin/kitty
-bindsym $mod+Shift+Return exec /usr/bin/google-chrome-stable
+bindsym $mod+Shift+Return exec /usr/bin/firefox
 bindsym $mod+Shift+Q kill
 bindsym $mod+space exec --no-startup-id rofi -show drun
 bindsym $mod+Shift+space exec --no-startup-id rofi -show run

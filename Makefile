@@ -37,6 +37,9 @@ define ska-pacman-sandbox
 endef
 
 PACMAN_INSTALL := sudo pacman -S --noconfirm --needed
+# Fork: default browser (.desktop basename) for MIME handlers & Plasma launcher. Chrome stays installed.
+# Upstream behaviour: make install SKA_BROWSER=google-chrome
+SKA_BROWSER ?= firefox
 
 help: ## Show this help message
 	@echo 'Welcome to SkillArch! <3'
@@ -228,12 +231,12 @@ install-gui: sanity-check ## Install i3 and KDE Plasma
 	# -- MIME defaults: image=eog, video/audio=vlc, pdf/html=chrome, text=kate, dir=thunar --
 	# GTK file managers (Thunar, Nautilus, etc.) and xdg-open read ~/.config/mimeapps.list.
 	# We use Thunar instead of Dolphin because KIO's portal-based launcher hangs under i3.
-	printf '%s\n' '[Default Applications]' 'image/png=org.gnome.eog.desktop' 'image/jpeg=org.gnome.eog.desktop' 'image/gif=org.gnome.eog.desktop' 'image/webp=org.gnome.eog.desktop' 'image/bmp=org.gnome.eog.desktop' 'image/tiff=org.gnome.eog.desktop' 'image/svg+xml=org.gnome.eog.desktop' 'video/mp4=vlc.desktop' 'video/x-matroska=vlc.desktop' 'video/webm=vlc.desktop' 'video/quicktime=vlc.desktop' 'video/x-msvideo=vlc.desktop' 'audio/mpeg=vlc.desktop' 'audio/ogg=vlc.desktop' 'audio/flac=vlc.desktop' 'audio/x-wav=vlc.desktop' 'audio/vnd.wave=vlc.desktop' 'application/pdf=google-chrome.desktop' 'text/html=google-chrome.desktop' 'x-scheme-handler/http=google-chrome.desktop' 'x-scheme-handler/https=google-chrome.desktop' 'x-scheme-handler/about=google-chrome.desktop' 'x-scheme-handler/unknown=google-chrome.desktop' 'x-scheme-handler/mailto=google-chrome.desktop' 'text/plain=org.kde.kate.desktop' 'inode/directory=thunar.desktop' > ~/.config/mimeapps.list
+	printf '%s\n' '[Default Applications]' 'image/png=org.gnome.eog.desktop' 'image/jpeg=org.gnome.eog.desktop' 'image/gif=org.gnome.eog.desktop' 'image/webp=org.gnome.eog.desktop' 'image/bmp=org.gnome.eog.desktop' 'image/tiff=org.gnome.eog.desktop' 'image/svg+xml=org.gnome.eog.desktop' 'video/mp4=vlc.desktop' 'video/x-matroska=vlc.desktop' 'video/webm=vlc.desktop' 'video/quicktime=vlc.desktop' 'video/x-msvideo=vlc.desktop' 'audio/mpeg=vlc.desktop' 'audio/ogg=vlc.desktop' 'audio/flac=vlc.desktop' 'audio/x-wav=vlc.desktop' 'audio/vnd.wave=vlc.desktop' 'application/pdf=$(SKA_BROWSER).desktop' 'text/html=$(SKA_BROWSER).desktop' 'x-scheme-handler/http=$(SKA_BROWSER).desktop' 'x-scheme-handler/https=$(SKA_BROWSER).desktop' 'x-scheme-handler/about=$(SKA_BROWSER).desktop' 'x-scheme-handler/unknown=$(SKA_BROWSER).desktop' 'x-scheme-handler/mailto=$(SKA_BROWSER).desktop' 'text/plain=org.kde.kate.desktop' 'inode/directory=thunar.desktop' > ~/.config/mimeapps.list
 	# Pin default taskbar launchers (systemsettings, chrome, thunar, alacritty)
 	mkdir -p ~/.config
 	PLASMA_RC=~/.config/plasma-org.kde.plasma.desktop-appletsrc ; \
 	if [[ -f "$$PLASMA_RC" ]]; then \
-		sed -i 's|^launchers=.*|launchers=applications:systemsettings.desktop,applications:google-chrome.desktop,applications:thunar.desktop,applications:Alacritty.desktop|' "$$PLASMA_RC" ; \
+		sed -i 's|^launchers=.*|launchers=applications:systemsettings.desktop,applications:$(SKA_BROWSER).desktop,applications:thunar.desktop,applications:Alacritty.desktop|' "$$PLASMA_RC" ; \
 	fi
 
 	# i3 config
