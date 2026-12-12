@@ -154,6 +154,7 @@ install-cli-tools: sanity-check ## Install CLI tools & runtimes
 		done ; \
 	done
 	mise exec -- go env -w "GOPATH=/home/$$USER/.local/go"
+	mise exec -- go telemetry off || true # Fork: no Go toolchain telemetry
 	eval "$$(mise activate bash)" || true
 
 	# Install uv tools
