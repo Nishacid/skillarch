@@ -271,7 +271,7 @@ install-gui-tools: sanity-check ## Install GUI apps (Chrome, VSCodium, Ghidra, e
 	[[ -f /.dockerenv ]] && sudo mkdir -p /var/lib/flatpak/repo || true
 	# Force refresh DBs - chaotic-aur rolls fast; stale local DB → 404 on package files (e.g. visual-studio-code-bin)
 	sudo pacman --noconfirm -Syy || true
-	$(PACMAN_INSTALL) vlc vlc-plugin-ffmpeg arandr blueman vscodium discord dunst filezilla flameshot ghex google-chrome gparted kdenlive kompare libreoffice-fresh meld okular qbittorrent torbrowser-launcher wireshark-qt ghidra signal-desktop dragon-drop-git emote guvcview audacity polkit-kde-agent kamoso thunar thunar-archive-plugin thunar-volman tumbler ffmpegthumbnailer gvfs gvfs-mtp file-roller
+	$(PACMAN_INSTALL) vlc vlc-plugin-ffmpeg arandr blueman vscodium discord dunst filezilla flameshot ghex google-chrome gparted kdenlive kompare libreoffice-fresh onlyoffice-bin meld okular qbittorrent torbrowser-launcher wireshark-qt ghidra signal-desktop dragon-drop-git emote guvcview audacity polkit-kde-agent kamoso thunar thunar-archive-plugin thunar-volman tumbler ffmpegthumbnailer gvfs gvfs-mtp file-roller
 	bash config/quiet-welcome
 	[[ ! -f /.dockerenv ]] && $(PACMAN_INSTALL) flatpak && flatpak install -y flathub com.obsproject.Studio || true
 	# Do not start services in docker
